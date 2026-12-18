@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت مرغداری</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🐔 مدیریت مرغداری</h1>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="dashboard" class="active">داشبورد</button>
+    <button data-tab="flocks">گله‌ها</button>
+    <button data-tab="daily">ثبت روزانه</button>
+    <button data-tab="inventory">انبار</button>
+  </nav>
+
+  <main>
+    <!-- داشبورد -->
+    <section id="dashboard" class="tab active">
+      <h2>آمار کلی</h2>
+      <div id="stats" class="cards"></div>
+    </section>
+
+    <!-- گله‌ها -->
+    <section id="flocks" class="tab">
+      <h2>گله‌ها</h2>
+      <form id="flockForm">
+        <input name="name" placeholder="نام گله" required>
+        <input name="breed" placeholder="نژاد">
+        <input name="start_date" type="date">
+        <input name="initial_count" type="number" placeholder="تعداد اولیه">
+        <button type="submit">افزودن</button>
+      </form>
+      <ul id="flockList"></ul>
+    </section>
+
+    <!-- ثبت روزانه -->
+    <section id="daily" class="tab">
+      <h2>ثبت روزانه</h2>
+      <form id="dailyForm">
+        <select name="flock_id" id="flockSelect" required></select>
+        <input name="date" type="date" required>
+        <input name="alive_count" type="number" placeholder="تعداد زنده">
+        <input name="deaths" type="number" placeholder="تلفات">
+        <input name="feed_kg" type="number" step="0.1" placeholder="دان (کیلو)">
+        <input name="water_liters" type="number" step="0.1" placeholder="آب (لیتر)">
+        <input name="temperature" type="number" step="0.1" placeholder="دما">
+        <input name="eggs" type="number" placeholder="تخم">
+        <input name="notes" placeholder="توضیحات">
+        <button type="submit">ثبت</button>
+      </form>
+      <ul id="dailyList"></ul>
+    </section>
+
+    <!-- انبار -->
+    <section id="inventory" class="tab">
+      <h2>انبار</h2>
+      <form id="invForm">
+        <input name="item_name" placeholder="نام کالا" required>
+        <input name="category" placeholder="دسته">
+        <input name="quantity" type="number" step="0.1" placeholder="تعداد">
+        <input name="unit" placeholder="واحد">
+        <button type="submit">افزودن</button>
+      </form>
+      <ul id="invList"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
